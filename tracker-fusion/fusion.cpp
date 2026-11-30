@@ -88,7 +88,12 @@ module_status fusion_tracker::start_tracker(QFrame* frame)
     }
 
     if (!rot_dylib || !pos_dylib)
+    {
+        // e.g. a module that's no longer installed. this used to report
+        // success and then silently not track at all.
+        err = tr("Tracker not found: %1").arg(!rot_dylib ? rot_tracker_name : pos_tracker_name);
         goto end;
+    }
 
     rot_tracker = make_dylib_instance<ITracker>(rot_dylib);
     pos_tracker = make_dylib_instance<ITracker>(pos_dylib);
@@ -115,7 +120,12 @@ module_status fusion_tracker::start_tracker(QFrame* frame)
         other_frame->setFixedSize(320, 240); // XXX magic frame size
         other_frame->setVisible(false);
 
-        rot_tracker->start_tracker(&*other_frame);
+        status = rot_tracker->start_tracker(&*other_frame);
+        if (!status.is_ok())
+        {
+            err = rot_dylib->name + QStringLiteral(":\n    ") + status.error;
+            goto end;
+        }
     }
 
 end:
