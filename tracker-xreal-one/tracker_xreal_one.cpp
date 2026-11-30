@@ -83,7 +83,9 @@ void XRealOneTracker::run()
         while (!isInterruptionRequested())
         {
             // XReal One sends data at approximately 1000 Hz
-            sock.waitForReadyRead();
+            // the default timeout is 30 s, which is how long stopping the
+            // tracker could hang if the device stopped sending
+            sock.waitForReadyRead(100);
 
             QByteArray data = sock.readAll();
             if (!data.isEmpty())
