@@ -52,9 +52,6 @@ void joystick::data(double *data)
     {
         for (int i = 0; i < 6; i++)
         {
-            // map[] is already zero-based, with -1 for "Disabled". subtracting
-            // one more turned "Joystick axis #1" into "Disabled" and made every
-            // other choice read the axis before it, unlike tracker/linux-joystick
             int k = map[i];
             if (k < 0 || k >= 8)
                 data[i] = 0;

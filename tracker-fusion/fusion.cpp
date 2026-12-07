@@ -89,8 +89,6 @@ module_status fusion_tracker::start_tracker(QFrame* frame)
 
     if (!rot_dylib || !pos_dylib)
     {
-        // e.g. a module that's no longer installed. this used to report
-        // success and then silently not track at all.
         err = tr("Tracker not found: %1").arg(!rot_dylib ? rot_tracker_name : pos_tracker_name);
         goto end;
     }

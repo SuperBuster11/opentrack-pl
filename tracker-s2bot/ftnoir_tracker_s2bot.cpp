@@ -48,7 +48,6 @@ void tracker_s2bot::run() {
             }
             else {
                 qWarning() << "Request bounced:" << reply->attribute(QNetworkRequest::HttpStatusCodeAttribute) << reply->errorString();
-                // this used to leak a reply per poll while S2Bot wasn't running
                 reply->deleteLater();
                 return;
             }
@@ -98,7 +97,6 @@ void tracker_s2bot::run() {
 
 module_status tracker_s2bot::start_tracker(QFrame*)
 {
-    // hand the objects to the thread before it starts using them
     timer.moveToThread(this);
     m_nam->moveToThread(this);
     start();

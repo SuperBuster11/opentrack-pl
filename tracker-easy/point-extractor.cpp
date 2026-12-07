@@ -142,9 +142,6 @@ namespace EasyTracker
         // However it may not work as good with a clip user wearing glasses.
         while (aPoints.size() > aNeededPointCount) // Until we have no more than three points
         {
-            // start below any valid coordinate: starting at 0 never picked a
-            // point on the top row, so with only such points left this loop
-            // never ended (possible with the minimum blob size set to 0 or 1)
             int maxY = -1;
             size_t index = std::numeric_limits<size_t>::max();
 
